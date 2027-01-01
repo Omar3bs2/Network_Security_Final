@@ -156,11 +156,13 @@ function shaTable(){
  [[1,160,512,32,80],[224,224,512,32,64],[256,256,512,32,64],[384,384,1024,64,80],[512,512,1024,64,80]].map(([n,d,b,w,s])=>'<tr><th>SHA-'+n+'</th><td class="'+(n===1?'picked':'')+'">'+d+'</td><td class="'+(n===512?'picked':'')+'">'+b+'</td><td>'+w+'</td><td>'+s+'</td></tr>').join('')+'</tbody></table></div><p class="muted">الأحجام بالبت. الخانتين الملوّنتين هما اللي اتسألوا في س ٥ وس ٦ في الميدين.</p>'
 }
 function lesson(t){
+ const deep=(typeof DEEP_NOTES!=='undefined'&&DEEP_NOTES[t.i])?DEEP_NOTES[t.i]:'';
  return '<div class="pad"><div class="spread kicker"><span>المحاضرة '+t.lec+' &nbsp; / &nbsp; '+esc(t.title)+'</span>'+badge('t'+t.i)+'</div>'+
  '<h2 class="title">'+esc(t.ar)+'</h2><p class="intro">'+esc(t.intro)+'</p>'+(t.i===0?triad():t.i===21?shaTable():'')+
- '<div class="facts">'+t.facts.map(([s,en,ar])=>'<section><div class="spread"><h3 dir="ltr">'+esc(en)+'</h3>'+ref(t.lec,s)+'</div><p>'+esc(ar)+'</p></section>').join('')+'</div>'+
+ (deep?'<section class="deep-section"><div class="deep-head"><h3>'+icon('book',20)+' الشرح التفصيلي الكامل للسلايدات</h3><span class="pill">سلايد '+t.from+(t.to>t.from?'–'+t.to:'')+'</span></div><div class="deep-body">'+deep+'</div></section>':'')+
  '<section class="note sample"><h3>'+icon('target')+' مثال تطبيقي</h3><p>'+esc(t.example)+'</p></section>'+
  '<section class="note trap"><h3>'+icon('lamp')+' من بين السطور</h3><p>'+esc(t.trap)+'</p></section>'+
+ '<details class="quick-recap"'+(deep?'':' open')+'><summary>'+icon('layers',18)+' ملخص سريع لكروت السلايدات ('+t.facts.length+' نقاط)</summary><div class="facts">'+t.facts.map(([s,en,ar])=>'<section><div class="spread"><h3 dir="ltr">'+esc(en)+'</h3>'+ref(t.lec,s)+'</div><p>'+esc(ar)+'</p></section>').join('')+'</div></details>'+
  (t.mid.length?'<div class="real"><h3>'+icon('test')+' اتسألت إزاي في الميد؟</h3>'+t.mid.map(id=>qRow(id,'solo')).join('')+'</div>':'')+
  '<div class="spread foot">'+b('solve','حل أسئلة الدرس ('+t.ids.length+')','pen','primary')+(t.i<topics.length-1?b('topic:'+(t.i+1),t.i===50?'المحاضرة الإضافية':'الدرس التالي','','text'):'')+'</div></div>';
 }
@@ -312,7 +314,8 @@ function showSlide(l,s){
  $('#slideNo').focus({preventScroll:true})
 }
 function searchFor(word){
- const ts=topics.filter(t=>matches([t.title,t.ar,t.intro,t.trap,t.example,...t.facts.flat()],word));
+ const strip=h=>(h||'').replace(/<[^>]+>/g,' ');
+ const ts=topics.filter(t=>matches([t.title,t.ar,t.intro,t.trap,t.example,typeof DEEP_NOTES!=='undefined'?strip(DEEP_NOTES[t.i]):'',...t.facts.flat()],word));
  const ids=word.trim()?[...core,...extra,...allMid].filter(id=>matches([db[id].stem,...db[id].opts],word)):[];
  return ts.map(lessonRow).join('')+ids.map(id=>qRow(id,'solo')).join('')||'<p class="empty">مفيش نتيجة بالاسم ده.</p>'
 }

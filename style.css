@@ -156,3 +156,36 @@ html[dir=ltr] .option svg{margin-left:auto}
 }
 .slide-fallback{padding:36px 18px;text-align:center;color:var(--muted);line-height:1.8}
 .slide-fallback a{display:inline-flex;margin-top:12px}
+
+/* === Deep Slide-by-Slide Explanations === */
+.deep-section{margin:22px 0 18px;padding:22px 24px;border-radius:18px;background:color-mix(in srgb,var(--wash) 75%,var(--paper));border:1px solid var(--border)}
+.deep-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:13px;margin-bottom:16px;border-bottom:1.5px solid var(--border)}
+.deep-head h3{color:var(--brand);font-size:1.14rem}
+.deep-body{font-size:1.03rem;line-height:1.95;color:var(--ink)}
+.deep-body p{margin:0 0 12px}
+.deep-body h4{font-size:1.08rem;color:var(--brand);margin:20px 0 9px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.6}
+.deep-body h4:first-child{margin-top:4px}
+.deep-body ul,.deep-body ol{margin:6px 0 14px;padding-inline-start:22px}
+.deep-body li{margin-bottom:8px;line-height:1.88}
+.deep-body code{font:600 .91em Consolas,Arial,monospace;background:var(--brandwash);color:var(--brand);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
+.deep-box{background:var(--paper);border:1px solid var(--border);border-inline-start:4px solid var(--brand);border-radius:13px;padding:14px 18px;margin:12px 0 16px}
+.deep-box p:last-child,.deep-box ul:last-child,.deep-box ol:last-child{margin-bottom:0}
+.deep-box.deep-warn{background:var(--yellow);border-color:color-mix(in srgb,var(--brown) 24%,transparent);border-inline-start-color:var(--brown)}
+.deep-box.deep-warn code{background:color-mix(in srgb,var(--paper) 72%,transparent);color:var(--brown)}
+.deep-box.deep-steps{background:color-mix(in srgb,var(--brandwash) 45%,var(--paper))}
+.deep-body .compare{background:var(--paper);margin:10px 0 16px}
+.deep-body .compare th,.deep-body .compare td{text-align:start;padding:10px 12px;vertical-align:top;font-size:.94rem;line-height:1.65}
+.deep-body .compare[dir=ltr] th,.deep-body .compare table[dir=ltr] th,.deep-body .compare table[dir=ltr] td{text-align:center}
+.sref{display:inline-flex;align-items:center;padding:1px 8px;margin:0 2px;border-radius:7px;font:700 .78rem/1.6 Arabic,Arial,sans-serif;background:var(--wash);color:var(--muted);border:1px solid var(--border);vertical-align:middle}
+.sref:hover{background:var(--brandwash);color:var(--brand);border-color:var(--brand)}
+.quick-recap{margin-top:18px;padding:4px 18px 10px;border:1px solid var(--border);border-radius:14px;background:var(--paper)}
+.quick-recap summary{display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700;color:var(--muted);font-size:.96rem;list-style:none}
+.quick-recap summary::-webkit-details-marker{display:none}
+.quick-recap summary svg{color:var(--brand)}
+.quick-recap[open] summary{border-bottom:1px solid var(--border);margin-bottom:6px;color:var(--brand)}
+@media(max-width:690px){
+ .deep-section{padding:16px 14px;border-radius:14px}
+ .deep-body{font-size:.98rem;line-height:1.88}
+ .deep-box{padding:12px 13px}
+ .deep-body .compare th,.deep-body .compare td{padding:8px 7px;font-size:.84rem}
+}

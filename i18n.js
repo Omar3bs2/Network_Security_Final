@@ -37,6 +37,8 @@ const UI_EN_MAP = {
   'اتسألت إزاي في الميد؟': 'How was it asked in the Midterm?',
   'الدرس التالي': 'Next Lesson',
   'المحاضرة الإضافية': 'Extra Lecture',
+  'الشرح التفصيلي الكامل للسلايدات': 'Full Detailed Slide Explanation',
+  'محاضرة إضافية (دفعة 2025)': 'Extra Lecture (2025 cohort)',
   // Quiz & Feedback
   'السابق': 'Previous',
   'التالي': 'Next',
@@ -128,6 +130,8 @@ const UI_EN_REGEX = [
   [/^محاضرة (\d+) · (.+)$/, 'Lecture $1 · $2'],
   [/^سلايد (\d+)$/, 'Slide $1'],
   [/^سلايد (\d+) من (\d+)$/, 'Slide $1 of $2'],
+  [/^سلايد (\d+)–(\d+)$/, 'Slides $1–$2'],
+  [/^ملخص سريع لكروت السلايدات \((\d+) نقاط\)$/, 'Quick Slide Cards Summary ($1 points)'],
   [/^السؤال (\d+) من (\d+)$/, 'Question $1 of $2'],
   [/^باقي (\d+) سؤال$/, '$1 left'],
   [/^(\d+) سؤال$/, '$1 questions'],
