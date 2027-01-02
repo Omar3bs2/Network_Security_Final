@@ -59,7 +59,7 @@ const UI_EN_MAP = {
   'رجوع للنتيجة': 'Back to Results',
   'صح أو غلط': 'True / False',
   'اختيار من متعدد': 'Multiple Choice',
-  'ممتاز يا عمر، كله صح!': 'Awesome Omar, 100% correct!',
+  'ممتاز، كله صح!': 'Awesome, 100% correct!',
   'أسئلة محتاجة مراجعة': 'Questions to Review',
   'من نص السلايد': 'From Slide Text',
   'كمّل السلايد': 'Complete the Slide',

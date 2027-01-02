@@ -127,7 +127,7 @@ function head(){
  $('#head').innerHTML=b(sitting?'noop':'nav:learn','<img src="mark.svg" alt="" width="39" height="39">مِران','','logo')+
  (sitting?'<strong class="testing">وضع الامتحان</strong>':'<nav>'+nav.map(([k,i,txt])=>b('nav:'+k,(k==='bank'?'<span class="long">بنك الأسئلة</span><span class="short">الأسئلة</span>':k==='exam'?'<span class="long">الامتحانات</span><span class="short">امتحانات</span>':txt)+(k==='wrong'&&wrong().length?'<span class="count">'+wrong().length+'</span>':''),i,page===k||page==='review'&&k==='exam'?'chosen':'')).join('')+'</nav>')+
  '<div class="tools">'+b('switchLang',isEn?'<span class="keep-ar">عربي</span>':'EN','','lang-toggle','title="تبديل لغة الصفحة بالكامل عربي / English" aria-label="Switch page language"')+
- (sitting?'':small('search','بحث في الشرح والأسئلة','find'))+small('theme',state.theme==='dark'?'الوضع الفاتح':'الوضع الداكن',state.theme==='dark'?'sun':'moon')+(sitting?'':b('stats',isEn?'O':'ع','','user','aria-label="تقدّمي" title="تقدّمي"'))+'</div>';
+ (sitting?'':small('search','بحث في الشرح والأسئلة','find'))+small('theme',state.theme==='dark'?'الوضع الفاتح':'الوضع الداكن',state.theme==='dark'?'sun':'moon')+(sitting?'':b('stats',icon('bars',19),'','user','aria-label="تقدّمي" title="تقدّمي"'))+'</div>';
 }
 function hero(){
  return '<section class="hero"><div><h1>أمن الشبكات <bdi>Network Security</bdi></h1><div class="meta"><span>'+icon('cap')+'د. حسام مفتاح</span><span>'+icon('book',18)+'٨ محاضرات</span><span>'+icon('pen',18)+core.length+' سؤال تدريب</span></div></div><img src="mascot.svg" alt="" width="400" height="170"></section>';
@@ -211,7 +211,7 @@ function play(run,mode='practice'){
 const score=run=>run.ids.filter(id=>run.marks[id]===db[id].a).length;
 function summary(run,isExam=false){
  const good=score(run),total=run.ids.length,miss=run.ids.filter(id=>run.marks[id]!==db[id].a),unanswered=total-Object.keys(run.marks).length;
- return '<div class="pad result"><div class="ring" style="--score:'+Math.round(good/total*360)+'deg"><strong>'+frac(good,total)+'</strong></div><h2>'+(good===total?'ممتاز يا عمر، كله صح!':esc(run.title))+'</h2><p>'+good+' صح &nbsp; · &nbsp; '+(miss.length-unanswered)+' غلط &nbsp; · &nbsp; '+unanswered+' متساب</p>'+
+ return '<div class="pad result"><div class="ring" style="--score:'+Math.round(good/total*360)+'deg"><strong>'+frac(good,total)+'</strong></div><h2>'+(good===total?'ممتاز، كله صح!':esc(run.title))+'</h2><p>'+good+' صح &nbsp; · &nbsp; '+(miss.length-unanswered)+' غلط &nbsp; · &nbsp; '+unanswered+' متساب</p>'+
  (run.expired?'<p>انتهى الوقت واتصحّحت إجاباتك تلقائيًا.</p>':'')+
  '<div class="actions">'+(isExam?b('review:0','مراجعة كل الإجابات','test','primary'):'')+(miss.length?b(isExam?'missExam':'miss','حل الغلط تاني','retry',isExam?'outline':'primary'):'')+
  (!isExam?b('retry','إعادة التدريب','shuffle','outline'):'')+
