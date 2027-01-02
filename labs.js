@@ -186,7 +186,7 @@ M = 200²³³ mod 713 = 49`
   {
     id: 'ext-dh1', kind: 'dh', src: 'extra.pdf · نموذج تدريبي 1 (س14–16)', lec: 3,
     title: 'Extra Exam 1 DH — p = 997, g = 7, a = 134, b = 251',
-    prompt: 'Find Omar’s public A, Salma’s public B, and shared key K.',
+    prompt: 'Find Alice’s public A, Bob’s public B, and shared key K.',
     fields: [
       { id: 'A', label: 'A', ans: 292 },
       { id: 'B', label: 'B', ans: 910 },
