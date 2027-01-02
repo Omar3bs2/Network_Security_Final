@@ -18,6 +18,8 @@ const UI_EN_MAP = {
   'امتحانات': 'Exams',
   'الفاينل': 'Finals',
   'أكمل': 'Complete',
+  'المصطلحات': 'Terms',
+  'أكمل والمصطلحات العلمية': 'Complete & Scientific Terms',
   'المراجعة': 'Revision',
   'المسائل': 'Labs',
   'التريكات': 'Tricks',
@@ -125,7 +127,8 @@ const UI_EN_MAP = {
   'تسليم الامتحان؟': 'Submit Exam?',
   'راجع إجاباتك': 'Keep Reviewing',
   'سلّم واعرض النتيجة': 'Submit & Grade',
-  'مفيش نتيجة بالاسم ده.': 'No matching results found.'
+  'مفيش نتيجة بالاسم ده.': 'No matching results found.',
+  'لو الموقع فادك بحاجة، ادعي لعمر دعوة حلوة من قلبك 🤍': 'If this site helped you, please keep Omar in your prayers 🤍'
 };
 
 const UI_EN_REGEX = [
@@ -186,6 +189,8 @@ function applyPageLanguage(lang) {
   document.documentElement.lang = isEn ? 'en' : 'ar';
   document.documentElement.dir = isEn ? 'ltr' : 'rtl';
   document.title = isEn ? 'Miran | Network Security' : 'مِران | أمن الشبكات';
+  const dua = document.querySelector('.dua-note');
+  if (dua) dua.textContent = isEn ? 'If this site helped you, please keep Omar in your prayers 🤍' : 'لو الموقع فادك بحاجة، ادعي لعمر دعوة حلوة من قلبك 🤍';
   if (!isEn) return;
 
   // Replace lecture Arabic titles with English titles from `en[]`

@@ -41,7 +41,7 @@ if(typeof EXTRA_QS!=='undefined'){
   if(item.src.includes('extra.pdf'))pdfExtraIds.push(id); else origIds.push(id);
  })
 }
-const nav=[['learn','book','المذاكرة'],['finals','test','الفاينل'],['comp','pen','أكمل'],['bank','layers','بنك الأسئلة'],['labs','target','المسائل'],['tricks','lamp','التريكات'],['rev','retry','المراجعة']];
+const nav=[['learn','book','المذاكرة'],['finals','test','الفاينل'],['comp','pen','المصطلحات'],['bank','layers','بنك الأسئلة'],['labs','target','المسائل'],['tricks','lamp','التريكات'],['rev','retry','المراجعة']];
 let page=state.exam?'sitting':'learn',expanded=topics[state.ti].lec, railOpen=false, quiz=state.practice, review=null,slideL,slideS,bankL='all',bankType='all',bankPrio='all',bankWord='',bankMax=12;
 const b=(ac,label,ic='',cl='',att='')=>'<button type="button" data-go="'+ac+'" class="'+cl+'" '+att+'>'+(ic?icon(ic,19):'')+label+'</button>';
 const small=(ac,label,ic,on=false)=>b(ac,'',ic,'square'+(on?' active':''),'aria-label="'+label+'" title="'+label+'"');
@@ -248,8 +248,8 @@ function matches(items,word){return word.trim().toLowerCase().split(/\s+/).every
 function pageTitle(h,desc,ic){return '<div class="pageTitle"><h1>'+icon(ic,28)+h+'</h1><p>'+desc+'</p></div>'}
 function bank(){
  const uniqCount=(typeof NS_STATS!=='undefined'&&NS_STATS.uniqueTotal)?NS_STATS.uniqueTotal:core.length;
- return pageTitle('بنك الأسئلة',`قاعدة موحّدة بلا تكرار (${uniqCount} سؤال فريد شامل 312 سؤال أكمل في تبويب "أكمل"). فلتر بالمحاضرة أو المصدر أو الأولوية أو النوع.`,'layers')+
- '<div class="quick"><div>'+icon('lamp')+'<span><b>جديد:</b> فاينل 2026 + نماذج A / B / C + بنك 312 سؤال أكمل!</span></div><div class="inline">'+b('openFinal:final2026:practice','تدريب فاينل 2026','test','outline')+b('nav:comp','افتح قسم أكمل','pen','primary')+'</div></div>'+
+ return pageTitle('بنك الأسئلة',`قاعدة موحّدة بلا تكرار (${uniqCount} سؤال فريد شاملة 360 مصطلحاً علمياً و312 سؤال أكمل في تبويب "المصطلحات"). فلتر بالمحاضرة أو المصدر أو الأولوية أو النوع.`,'layers')+
+ '<div class="quick"><div>'+icon('lamp')+'<span><b>جديد:</b> 360 مصطلحاً علمياً + فاينل 40 سؤالاً (20 MCQ + 10 T/F + 10 مصطلحات)!</span></div><div class="inline">'+b('openFinal:final2026:practice','فاينل 2026','test','outline')+b('compMode:study','المصطلحات (360)','pen','primary')+'</div></div>'+
  '<section class="card pad" id="focus"><div class="filters">'+
  sel('bankL',[['all','كل الأسئلة الفريدة (MCQ + T/F)'],['final2026','فاينل يناير 2026 (30)'],['practice','نماذج A / B / C (90)'],['mid','الميدتيرم بدون تكرار'],['repeat','المتكرر في الميدين'],['lines','كمّل السلايد (43)'],['extrapdf','نماذج extra.pdf'],['origqs','أسئلة مقترحة'],...lectures.slice(1).map((x,i)=>[i+1,'م'+(i+1)+' · '+x+(i>=4?' ⭐':'')])],bankL,'اختار المحاضرة أو المصدر')+
  sel('bankType',[['all','كل الأنواع والحالات'],[4,'اختيار من متعدد (MCQ)'],[2,'صح أو غلط (T/F)'],['new','غير محلولة'],['wrong','أخطائي'],['saved','محفوظاتي'],['difficult','الصعبة']],bankType,'نوع السؤال')+
@@ -342,8 +342,10 @@ function searchFor(word){
  const ts=topics.filter(t=>matches([t.title,t.ar,t.intro,t.trap,t.example,typeof DEEP_NOTES!=='undefined'?strip(DEEP_NOTES[t.i]):'',...t.facts.flat()],word));
  const pool=(typeof NS_STATS!=='undefined'&&NS_STATS.uniqueIds.length)?NS_STATS.uniqueIds:[...core,...extra,...allMid];
  const ids=word.trim()?pool.filter(id=>{const q=db[id];return q&&matches([q.stem,q.ans||'',q.ar||'',...(q.opts||[])],word)}).slice(0,40):[];
- return ts.map(lessonRow).join('')+ids.map(id=>db[id].type==='complete'
-  ? b('compMode:study','<span><small>أكمل · م'+db[id].l+' · س'+(db[id].slideLabel||db[id].s)+'</small><bdi dir="ltr">'+esc(db[id].stem)+'</bdi></span>'+icon('pen',17),'','qrow')
+ return ts.map(lessonRow).join('')+ids.map(id=>db[id].type==='scientific_term'
+  ? b('compMode:study','<span><small>مصطلح علمي · م'+db[id].l+' · س'+(db[id].slideLabel||db[id].s)+'</small><bdi dir="ltr">'+esc(db[id].definition)+' — <b>'+esc(db[id].answer)+'</b></bdi></span>'+icon('book',17),'','qrow')
+  : db[id].type==='complete'
+  ? b('compMode:traditional','<span><small>أكمل · م'+db[id].l+' · س'+(db[id].slideLabel||db[id].s)+'</small><bdi dir="ltr">'+esc(db[id].stem)+'</bdi></span>'+icon('pen',17),'','qrow')
   : qRow(id,'solo')).join('')||'<p class="empty">مفيش نتيجة بالاسم ده.</p>'
 }
 function stats(){
@@ -352,7 +354,7 @@ function stats(){
   modal('تقدّمي','<p>حلّ كل أسئلة الدرس عشان يتعلّم كمكتمل. تقدّمك محفوظ على المتصفح ده.</p><div class="numbers"><div><b>'+mainLessons.filter(done).length+'</b>درس مكتمل</div><div><b>'+core.filter(answered).length+'</b>سؤال أساسي</div><div><b>'+core.filter(correct).length+'</b>إجابة صح</div></div>'+lectures.slice(1).map((name,i)=>{const a=[...core,...extra].filter(id=>db[id].l===i+1),ct=a.filter(answered).length;return '<div class="stat"><div class="spread">'+name+frac(ct,a.length)+'</div>'+bar(ct,a.length)+'</div>'}).join(''));
   return;
  }
- modal('تقدّمي الشامل','<p>إحصائيات حقيقية من قاعدة الأسئلة الموحّدة بلا تكرار (محفوظة على متصفحك).</p><div class="numbers"><div><b>'+st.uniqueTotal+'</b>سؤال فريد</div><div><b>'+st.attempted+'</b>تم حلّه</div><div><b>'+st.acc+'%</b>الدقة</div><div><b>'+st.compMastered+'/'+st.compTotal+'</b>أكمل</div></div>'+
+ modal('تقدّمي الشامل','<p>إحصائيات حقيقية من قاعدة الأسئلة الموحّدة بلا تكرار (محفوظة على متصفحك).</p><div class="numbers"><div><b>'+st.uniqueTotal+'</b>سؤال فريد</div><div><b>'+st.termStats.memorized+'/'+st.termStats.total+'</b>مصطلحات</div><div><b>'+st.acc+'%</b>الدقة</div><div><b>'+st.compMastered+'/'+st.compTotal+'</b>أكمل</div></div>'+
  lectures.slice(1).map((name,i)=>{const s=st.lecStat[i+1];return '<div class="stat"><div class="spread">م'+(i+1)+' · '+name+(i>=4?' ⭐':'')+frac(s.att,s.total)+'</div>'+bar(s.att,s.total)+'</div>'}).join(''))
 }
 function labsPage(){

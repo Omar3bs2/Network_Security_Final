@@ -61,13 +61,31 @@ const NS_CONFLICT_PAIRS = [
   ['transport', 'tunnel'],
   ['main', 'aggressive'],
   ['ah', 'esp'],
+  ['sa', 'spi'],
   ['spd', 'sad'],
   ['imsi', 'imei'],
   ['mme', 'hss'],
   ['supplicant', 'authenticator'],
+  ['authentication', 'authorization'],
   ['qualitative', 'quantitative'],
   ['coding', 'theme'],
   ['sentiment', 'anomaly'],
+  ['encryption', 'hashing'],
+  ['vpn', 'ipsec'],
+  ['tcp', 'udp'],
+  ['dos', 'ddos'],
+  ['firewall', 'ids'],
+  ['ids', 'ips'],
+  ['hmac', 'mac'],
+  ['eap', 'eap tls'],
+  ['clienthello', 'serverhello'],
+  ['encryption key', 'mac key'],
+  ['peer entity', 'data origin'],
+  ['pptp', 'l2tp'],
+  ['ch', 'maj'],
+  ['sha 1', 'sha 2'],
+  ['sha1', 'sha2'],
+  ['sha 2', 'sha 512'],
   ['syn', 'ack'],
   ['syn', 'fin'],
   ['ack', 'fin'],
@@ -227,20 +245,23 @@ const NS_EXTRA_ALTS = {
 };
 
 function getAcceptedAnswers(item) {
-  const ans = item.ans || '';
+  const ans = item.answer || item.ans || '';
+  // Reviewed term-specific aliases take priority — NEVER blindly split arbitrary parentheses!
+  if (Array.isArray(item.acceptedAliases) && item.acceptedAliases.length) {
+    return [...new Set([ans, ...item.acceptedAliases])].filter(Boolean);
+  }
   const rawSet = new Set([ans]);
   if (Array.isArray(item.alts)) item.alts.forEach(a => rawSet.add(a));
   const low = ans.toLowerCase().trim();
   if (NS_EXTRA_ALTS[low]) NS_EXTRA_ALTS[low].forEach(a => rawSet.add(a));
-
-  // Auto-split "Full Term (ACR)" into both parts safely
-  const m = ans.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+  // Legacy fallback for fill-in-the-blanks items that explicitly follow "Full Name (ACR)"
+  const m = ans.match(/^(.+?)\s*\(([A-Za-z0-9\-/\.]{2,10})\)\s*$/);
   if (m) {
     const p1 = m[1].trim(), p2 = m[2].trim();
     if (p1.length >= 2) rawSet.add(p1);
     if (p2.length >= 2) rawSet.add(p2);
   }
-  return [...rawSet];
+  return [...rawSet].filter(Boolean);
 }
 
 function hasTechnicalConflict(uNorm, tNorm) {
@@ -262,20 +283,21 @@ function hasTechnicalConflict(uNorm, tNorm) {
 }
 
 function checkCompletionAnswer(userInput, item) {
+  const modelAns = item.answer || item.ans || '';
   const raw = String(userInput ?? '').trim();
   if (!raw) {
-    return { status: 'empty', score: 0, selfReview: false, suggestion: item.ans, message: 'اكتب إجابتك الأول أو اعرض الحل.' };
+    return { status: 'empty', score: 0, selfReview: false, suggestion: modelAns, message: 'اكتب إجابتك الأول أو اعرض الحل.' };
   }
   const uNorm = nsNorm(raw);
   const uComp = nsCompact(raw);
   const accepted = getAcceptedAnswers(item);
 
-  // 1. Exact normalized match (handles capitalization, spaces, hyphens, accents, synonyms, abbreviations)
+  // 1. Exact normalized match (handles case, whitespace, punctuation, accents, reviewed aliases)
   for (const alt of accepted) {
     const aNorm = nsNorm(alt);
     if (uNorm === aNorm || uComp === nsCompact(alt)) {
       return {
-        status: 'exact', score: 1, selfReview: false, suggestion: item.ans,
+        status: 'exact', score: 1, selfReview: false, suggestion: modelAns,
         message: 'إجابة صحيحة تماماً! ✓'
       };
     }
@@ -285,25 +307,27 @@ function checkCompletionAnswer(userInput, item) {
   let bestDist = Infinity, bestAlt = null;
   for (const alt of accepted) {
     const aNorm = nsNorm(alt);
-    // Do NOT fuzzy-match pure numbers or ultra-short 1–3 char acronyms (like SA vs CA, AH vs DH)
+    // Do NOT fuzzy-match pure numbers or ultra-short 1–3 char acronyms (e.g., SA vs CA, AH vs DH)
     if (/^\d+$/.test(aNorm) || aNorm.length <= 3) continue;
     if (hasTechnicalConflict(uNorm, aNorm)) continue;
     const d = nsLevenshtein(uNorm, aNorm);
     const ratio = d / Math.max(uNorm.length, aNorm.length);
-    if (d <= 2 && ratio <= 0.28 && d < bestDist) {
+    if (d <= 2 && ratio <= 0.25 && d < bestDist) {
       bestDist = d;
       bestAlt = alt;
     }
   }
   if (bestAlt) {
     return {
-      status: 'close', score: 0, selfReview: true, suggestion: item.ans,
-      message: `قريبة جداً! قد تقصد "${item.ans}" — راجع الإملاء واختار لنفسك إذا كنت تقصد نفس المصطلح.`
+      status: 'close', score: 0, selfReview: true, suggestion: modelAns,
+      message: `قريبة جداً! قد تقصد "${modelAns}" — راجع الإملاء واختار لنفسك إذا كنت تقصد نفس المصطلح.`
     };
   }
 
   return {
-    status: 'wrong', score: 0, selfReview: false, suggestion: item.ans,
-    message: 'إجابة غير مطابقة — راجع الإجابة النموذجية والشرح تحت.'
+    status: 'wrong', score: 0, selfReview: false, suggestion: modelAns,
+    message: 'إجابة غير مطابقة — راجع المصطلح العلمي الصحيح والمعنى تحت.'
   };
 }
+
+const checkTermAnswer = checkCompletionAnswer;

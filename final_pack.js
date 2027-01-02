@@ -201,3 +201,18 @@ const PRACTICE_FINALS = {
     ]
   }
 };
+
+/* Distinct Scientific Term IDs for the Updated 40-Question Editions
+   (20 MCQ + 10 T/F + 10 Write the Scientific Term — zero overlap across A/B/C!) */
+const UPDATED_PRACTICE_TERM_IDS = {
+  A: ['ns-term-009','ns-term-013','ns-term-021','ns-term-035','ns-term-045','ns-term-048','ns-term-171','ns-term-189','ns-term-215','ns-term-318'],
+  B: ['ns-term-003','ns-term-014','ns-term-018','ns-term-025','ns-term-027','ns-term-032','ns-term-047','ns-term-010','ns-term-213','ns-term-246'],
+  C: ['ns-term-005','ns-term-011','ns-term-012','ns-term-026','ns-term-031','ns-term-033','ns-term-046','ns-term-161','ns-term-212','ns-term-314']
+};
+
+/* Clearly labeled PREDICTED terms for the Reconstructed Practice Edition of Final 2026
+   (Original Final 2026 stays strictly at 30 photographed questions!) */
+const RECONSTRUCTED_2026_TERM_IDS = [
+  'ns-term-001','ns-term-002','ns-term-008','ns-term-015','ns-term-016',
+  'ns-term-023','ns-term-029','ns-term-039','ns-term-041','ns-term-049'
+];

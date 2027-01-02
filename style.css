@@ -15,12 +15,12 @@ h1,h2,h3,h4,p{margin:0}
 
 body{font-family:Arabic,Arial,sans-serif;line-height:1.85}
 button,select,input{font-family:Arabic,Arial,sans-serif}button{line-height:1.65}
-.wrap{width:min(1180px,93%);margin:auto}
+.wrap{width:min(1260px,95%);margin:auto}
 header{background:var(--paper);border-bottom:1px solid var(--border)}
 .top,.tools,nav,.inline,.spread,.meta,.meta span,.logo,.hero,h1,h2,h3,.link,.pill,.actions,.tabs,.timer,.controls,.filters{display:flex;align-items:center;gap:10px}
-.top{min-height:76px;justify-content:space-between;gap:24px}
-.logo{font-size:1.8rem;color:var(--brand);font-weight:800;letter-spacing:-1px}
-nav{gap:6px}nav button{color:var(--muted);border-radius:12px;font-size:.96rem;padding:10px 15px;white-space:nowrap}
+.top{min-height:76px;justify-content:space-between;gap:14px}
+.logo{font-size:1.75rem;color:var(--brand);font-weight:800;letter-spacing:-1px;flex:none}
+nav{gap:3px;min-width:0}nav button{color:var(--muted);border-radius:12px;font-size:.93rem;padding:9px 11px;white-space:nowrap;gap:6px}
 nav .chosen,.active,.tab.current,.topic.on{background:var(--brandwash);color:var(--brand)}
 .square,.user{width:40px;height:40px;border-radius:12px;display:inline-flex;justify-content:center;align-items:center;color:var(--muted);flex:none}
 .user{border-radius:50%;background:var(--brandwash);color:var(--brand);font-size:1.1rem;margin-right:6px}
@@ -85,10 +85,10 @@ dialog.slide{width:min(1080px,96%);padding:14px 20px}.slide .dialoghead{margin-b
  nav button:not(.chosen):hover,.square:hover,.topic:not(.on):hover,.lechead:hover,.tab:hover,.text:hover,.box:hover,.outline:hover:not(:disabled),.qrow:hover{background:var(--wash);color:var(--brand)}
  .primary:not(:disabled):hover{filter:brightness(1.1)}.option:not(:disabled):hover,.ref:hover{border-color:var(--brand);color:var(--brand);background:var(--brandwash)}.link:hover{text-decoration:underline}
 }
-@media(max-width:1100px){
- nav{gap:2px}nav button{font-size:.89rem;padding:9px 10px;gap:5px}.top{gap:10px}.columns{grid-template-columns:276px minmax(0,1fr);gap:17px}.lechead{font-size:.9rem;gap:7px;padding:15px 11px}.pad{padding:22px}.cia span{display:none}.hero img{left:1%}
+@media(max-width:1180px){
+ nav{gap:2px}nav button{font-size:.86rem;padding:8px 8px;gap:4px}.top{gap:8px}.columns{grid-template-columns:276px minmax(0,1fr);gap:17px}.lechead{font-size:.9rem;gap:7px;padding:15px 11px}.pad{padding:22px}.cia span{display:none}.hero img{left:1%}
 }
-@media(max-width:940px){
+@media(max-width:1020px){
  .top{flex-wrap:wrap;gap:0;padding:12px 0}.tools{margin-right:auto}nav{order:3;width:100%;justify-content:space-between;margin-top:10px}
  .hero img{height:86%}.hero h1{font-size:1.8rem}.hero h1 bdi{font-size:1.08rem}.meta{gap:14px;font-size:.89rem}.hero{padding:20px 22px;min-height:133px}
  .tabs{padding:0 14px;gap:4px}.tab{padding:8px 11px}.cia strong{font-size:.92rem}.triad{gap:7px}.pad{padding:19px}.examgrid .inline{gap:10px}
@@ -260,6 +260,8 @@ html[dir=ltr] .option svg{margin-left:auto}
 .comp-toolbar{margin-bottom:16px}
 .comp-list{display:grid;gap:12px}
 .comp-card.is-mem{border-color:color-mix(in srgb,var(--success) 45%,var(--border))}
+.comp-card.is-diff{border-color:color-mix(in srgb,#d98a00 55%,var(--border))}
+.final-layout.no-bubble{grid-template-columns:1fr;max-width:860px;margin:auto}
 .comp-q{font:600 1.04rem/1.65 Arial;margin:10px 0;text-align:left;color:var(--ink)}
 .comp-ans-box{margin-top:10px;padding:12px 15px;border-radius:12px;background:var(--good);border:1px solid color-mix(in srgb,var(--success) 35%,transparent);display:flex;flex-direction:column;gap:4px}
 .comp-ans-box strong{font:800 1.08rem Arial;color:var(--success);direction:ltr;text-align:left}
@@ -285,3 +287,5 @@ html[dir=ltr] .option svg{margin-left:auto}
  .finals-grid{grid-template-columns:1fr}
  .tf-row{grid-template-columns:1fr}
 }
+.site-footer{padding:0 0 34px;text-align:center}
+.dua-note{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--brandwash);color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);font-weight:700;font-size:.94rem;line-height:1.7}
